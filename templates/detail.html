@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ memo.title }}{% endblock %}
+{% block content %}
+<h1>{{ memo.title }}</h1>
+<p style="color:#888">{{ memo.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+<p style="white-space: pre-wrap;">{{ memo.content }}</p>
+<hr>
+<a class="btn" href="/memos/{{ memo.id }}/edit">수정</a>
+<form action="/memos/{{ memo.id }}/delete" method="post" style="display:inline">
+  <button class="btn danger" onclick="return confirm('정말 삭제하시겠습니까?')">삭제</button>
+</form>
+<a class="btn" href="/memos">목록으로</a>
+{% endblock %}

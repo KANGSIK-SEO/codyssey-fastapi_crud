@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}메모{% endblock %}</title>
+  <style>
+    body { font-family: sans-serif; max-width: 720px; margin: 2em auto; padding: 0 1em; color: #222; }
+    nav a { margin-right: 1em; }
+    .item { padding: 0.6em 0; border-bottom: 1px solid #eee; }
+    .item a { text-decoration: none; color: #2a5db0; }
+    label { display: block; margin: 0.6em 0 0.2em; }
+    input[type=text], textarea { width: 100%; padding: 0.5em; }
+    .err { color: #b00; }
+    button, .btn { padding: 0.4em 0.9em; border: 1px solid #ccc; background: #f7f7f7; cursor: pointer; }
+    .danger { color: #b00; border-color: #d99; }
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="/">홈</a>
+    <a href="/memos">메모 목록</a>
+    <a href="/memos/new">새 메모</a>
+  </nav>
+  <hr>
+  {% block content %}{% endblock %}
+</body>
+</html>

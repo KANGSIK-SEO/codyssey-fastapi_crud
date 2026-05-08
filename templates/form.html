@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{% if memo and memo.id %}수정{% else %}새 메모{% endif %}{% endblock %}
+{% block content %}
+<h1>{% if memo and memo.id %}메모 수정{% else %}새 메모 작성{% endif %}</h1>
+{% if error %}<p class="err">{{ error }}</p>{% endif %}
+<form action="{{ action }}" method="post">
+  <label>제목
+    <input type="text" name="title" value="{{ memo.title if memo else '' }}" required>
+  </label>
+  <label>내용
+    <textarea name="content" rows="6">{{ memo.content if memo else '' }}</textarea>
+  </label>
+  <button type="submit">저장</button>
+  <a class="btn" href="/memos">취소</a>
+</form>
+{% endblock %}

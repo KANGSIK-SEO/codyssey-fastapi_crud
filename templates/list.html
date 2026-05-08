@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}메모 목록{% endblock %}
+{% block content %}
+<h1>메모 목록</h1>
+{% if memos %}
+  {% for m in memos %}
+    <div class="item">
+      <a href="/memos/{{ m.id }}">{{ m.title }}</a>
+      <span style="color:#888"> · {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</span>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>메모가 없습니다. <a href="/memos/new">첫 메모 작성</a></p>
+{% endif %}
+{% endblock %}
